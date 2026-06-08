@@ -17,6 +17,8 @@ public interface IDstv
     /// </summary>
     IEnumerable<DstvElement> Elements { get; }
 
+    string ToNc();
+
     /// <summary>
     ///     Renders the DSTV structure to svg markup.
     /// </summary>

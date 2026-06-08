@@ -29,4 +29,6 @@ public interface IDstvHeader
     public string? Text2InfoOnPiece { get; set; }
     public string? Text3InfoOnPiece { get; set; }
     public string? Text4InfoOnPiece { get; set; }
+
+    string ToNc();
 }

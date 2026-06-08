@@ -1,6 +1,7 @@
 using DSTV.Net.Exceptions;
 using DSTV.Net.Implementations;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 
 namespace DSTV.Net.Data;
 
@@ -59,4 +60,8 @@ public record DstvHole : LocatedElement
 
     public override string ToSvg() =>
         $"<circle cx=\"{XCoord:F}\" cy=\"{YCoord:F}\" r=\"{Diameter / 2:F}\" fill=\"white\" />";
+
+    public override string ToNc() =>
+        string.Format(CultureInfo.InvariantCulture,
+            "  {0} {1:F}u {2:F} {3:F} {4:F}", FlCode, XCoord, YCoord, Diameter, Depth);
 }

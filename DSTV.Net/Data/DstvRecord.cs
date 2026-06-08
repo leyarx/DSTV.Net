@@ -1,5 +1,7 @@
 using DSTV.Net.Contracts;
+using DSTV.Net.Enums;
 using System.Globalization;
+using System.Text;
 
 namespace DSTV.Net.Data;
 
@@ -32,4 +34,39 @@ public record DstvRecord : IDstv
     ///     All the (basic) header information.
     /// </summary>
     public IDstvHeader? Header { get; init; }
+
+    public string ToNc()
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine(Constants.StartOfFile);
+        sb.Append(Header?.ToNc());
+
+        var locatedTypesElements = Elements
+            .OfType<LocatedElement>()
+            .GroupBy(e => e.GetType())
+            .ToDictionary(
+                g => g.Key,
+                g => g.GroupBy(e => e.FlCode, StringComparer.Ordinal)
+                      .ToDictionary(gc => gc.Key, gc => gc.ToList(), StringComparer.Ordinal)
+            );
+
+        // Update this part to support other type of elements
+        foreach ( (var type, var locatedElements) in locatedTypesElements)
+        {
+            foreach (var key in new[] { "o", "v", "u", "h" })
+            {
+                if (locatedElements.TryGetValue(key, out var oElements))
+                {
+                    sb.AppendLine(ContourType.BO.ToString());
+                    foreach (var element in oElements)
+                    {
+                        sb.AppendLine(element.ToNc());
+                    }
+                }
+            }
+        }
+
+        sb.Append(Constants.EndOfFile);
+        return sb.ToString();
+    }
 }

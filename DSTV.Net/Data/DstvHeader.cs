@@ -1,5 +1,7 @@
 using DSTV.Net.Contracts;
 using DSTV.Net.Enums;
+using System.Globalization;
+using System.Text;
 
 namespace DSTV.Net.Data;
 
@@ -30,4 +32,43 @@ public record DstvHeader : IDstvHeader
     public string? Text2InfoOnPiece { get; set; }
     public string? Text3InfoOnPiece { get; set; }
     public string? Text4InfoOnPiece { get; set; }
+
+    public string ToNc()
+    {
+        var prefix = "  ";
+        var culture = Constants.ParserCultureInfo;// CultureInfo.CreateSpecificCulture("en-GB");
+
+        var sb = new StringBuilder();
+        sb.AppendLine(prefix + OrderIdentification);
+        sb.AppendLine(prefix + DrawingIdentification);
+        sb.AppendLine(prefix + PhaseIdentification);
+        sb.AppendLine(prefix + PieceIdentification);
+        sb.AppendLine(prefix + SteelQuality);
+        sb.AppendLine(prefix + QuantityOfPieces);
+        sb.AppendLine(prefix + Profile);
+        sb.AppendLine(prefix + CodeProfile);
+
+        sb.AppendLine(prefix + Length.ToString(culture) 
+            + (SawLength.HasValue 
+            ? "," + SawLength.Value.ToString(culture)
+            : string.Empty));
+        sb.AppendLine(prefix + ProfileHeight.ToString(culture));
+        sb.AppendLine(prefix + FlangeWidth.ToString(culture));
+        sb.AppendLine(prefix + FlangeThickness.ToString(culture));
+        sb.AppendLine(prefix + WebThickness.ToString(culture));
+        sb.AppendLine(prefix + Radius.ToString(culture));
+        sb.AppendLine(prefix + WeightByMeter.ToString(culture));
+        sb.AppendLine(prefix + PaintingSurfaceByMeter.ToString(culture));
+        sb.AppendLine(prefix + WebStartCut.ToString(culture));
+        sb.AppendLine(prefix + WebEndCut.ToString(culture));
+        sb.AppendLine(prefix + FlangeStartCut.ToString(culture));
+        sb.AppendLine(prefix + FlangeEndCut.ToString(culture));
+
+        sb.AppendLine(prefix + Text1InfoOnPiece);
+        sb.AppendLine(prefix + Text2InfoOnPiece);
+        sb.AppendLine(prefix + Text3InfoOnPiece);
+        sb.AppendLine(prefix + Text4InfoOnPiece);
+
+        return sb.ToString();
+    }
 }

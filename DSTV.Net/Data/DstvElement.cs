@@ -43,4 +43,6 @@ public record DstvElement
     }
 
     public virtual string ToSvg() => string.Empty;
+
+    public virtual string ToNc() => string.Empty;
 }
