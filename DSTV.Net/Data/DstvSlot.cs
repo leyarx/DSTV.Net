@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace DSTV.Net.Data;
 
 public record DstvSlot : DstvHole
@@ -28,4 +30,8 @@ public record DstvSlot : DstvHole
     public override string ToString() => $"{base.ToString()}, SlotLength : {SlotLength}, SlothWidth : {SlotWidth}, SlotAngle : {SlotAngle}";
 
     public override string ToSvg() => $"<rect x=\"{XCoord}\" y=\"{YCoord}\" width=\"{SlotLength + Diameter}\" height=\"{Diameter}\" fill=\"white\" rx=\"{Diameter / 2}\" />";
+
+    public override string ToNc() =>
+        string.Format(CultureInfo.InvariantCulture,
+            "  {0} {1:F}u {2:F} {3:F} {4:F}l {5:F} {6:F} {7:F}", FlCode, XCoord, YCoord, Diameter, Depth, SlotLength, SlotWidth, SlotAngle);
 }

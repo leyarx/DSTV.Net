@@ -16,7 +16,7 @@ public record DstvHole : LocatedElement
     /// </summary>
     public double Diameter { get; }
 
-    protected DstvHole(string flCode, double xCoord, double yCoord, double diam, double depth)
+    public DstvHole(string flCode, double xCoord, double yCoord, double diam, double depth)
         : base(flCode, xCoord, yCoord)
     {
         Diameter = diam;
