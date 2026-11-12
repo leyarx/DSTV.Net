@@ -43,6 +43,7 @@ public record DstvRecord : IDstv
 
         var locatedTypesElements = Elements
             .OfType<LocatedElement>()
+            .OrderBy(e => e.XCoord)
             .GroupBy(e => e.GetType())
             .ToDictionary(
                 g => g.Key,

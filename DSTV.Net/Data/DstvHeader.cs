@@ -48,21 +48,21 @@ public record DstvHeader : IDstvHeader
         sb.AppendLine(prefix + Profile);
         sb.AppendLine(prefix + CodeProfile);
 
-        sb.AppendLine(prefix + Length.ToString(culture) 
+        sb.AppendLine(prefix + Length.ToString("F2", culture) 
             + (SawLength.HasValue 
-            ? "," + SawLength.Value.ToString(culture)
+            ? "," + SawLength.Value.ToString("F2", culture)
             : string.Empty));
-        sb.AppendLine(prefix + ProfileHeight.ToString(culture));
-        sb.AppendLine(prefix + FlangeWidth.ToString(culture));
-        sb.AppendLine(prefix + FlangeThickness.ToString(culture));
-        sb.AppendLine(prefix + WebThickness.ToString(culture));
-        sb.AppendLine(prefix + Radius.ToString(culture));
-        sb.AppendLine(prefix + WeightByMeter.ToString(culture));
-        sb.AppendLine(prefix + PaintingSurfaceByMeter.ToString(culture));
-        sb.AppendLine(prefix + WebStartCut.ToString(culture));
-        sb.AppendLine(prefix + WebEndCut.ToString(culture));
-        sb.AppendLine(prefix + FlangeStartCut.ToString(culture));
-        sb.AppendLine(prefix + FlangeEndCut.ToString(culture));
+        sb.AppendLine(prefix + ProfileHeight.ToString("F2", culture));
+        sb.AppendLine(prefix + FlangeWidth.ToString("F2", culture));
+        sb.AppendLine(prefix + FlangeThickness.ToString("F2", culture));
+        sb.AppendLine(prefix + WebThickness.ToString("F2", culture));
+        sb.AppendLine(prefix + Radius.ToString("F2", culture));
+        sb.AppendLine(prefix + WeightByMeter.ToString("F2", culture));
+        sb.AppendLine(prefix + PaintingSurfaceByMeter.ToString("F2", culture));
+        sb.AppendLine(prefix + WebStartCut.ToString("F2", culture));
+        sb.AppendLine(prefix + WebEndCut.ToString("F2", culture));
+        sb.AppendLine(prefix + FlangeStartCut.ToString("F2", culture));
+        sb.AppendLine(prefix + FlangeEndCut.ToString("F2", culture));
 
         sb.AppendLine(prefix + Text1InfoOnPiece);
         sb.AppendLine(prefix + Text2InfoOnPiece);
